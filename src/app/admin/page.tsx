@@ -1,7 +1,8 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Star,
   LogIn,
@@ -39,7 +40,7 @@ export default function AdminPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Não foi possível carregar as avaliações.");
+        setError(data.error || "NÃ£o foi possÃ­vel carregar as avaliaÃ§Ãµes.");
         setLoggedIn(false);
         return;
       }
@@ -47,7 +48,7 @@ export default function AdminPage() {
       setReviews(data);
       setLoggedIn(true);
     } catch {
-      setError("Erro de conexão.");
+      setError("Erro de conexÃ£o.");
     } finally {
       setLoading(false);
     }
@@ -68,14 +69,14 @@ export default function AdminPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Não foi possível entrar.");
+        setError(data.error || "NÃ£o foi possÃ­vel entrar.");
         return;
       }
 
       setPassword("");
       await loadReviews();
     } catch {
-      setError("Erro de conexão.");
+      setError("Erro de conexÃ£o.");
     } finally {
       setLoading(false);
     }
@@ -98,19 +99,19 @@ export default function AdminPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Não foi possível atualizar.");
+        setError(data.error || "NÃ£o foi possÃ­vel atualizar.");
         return;
       }
 
       setMessage(data.message);
       await loadReviews();
     } catch {
-      setError("Erro de conexão.");
+      setError("Erro de conexÃ£o.");
     }
   }
 
   async function deleteReview(id: number) {
-    if (!window.confirm("Tem certeza que deseja excluir esta avaliação?")) {
+    if (!window.confirm("Tem certeza que deseja excluir esta avaliaÃ§Ã£o?")) {
       return;
     }
 
@@ -127,14 +128,14 @@ export default function AdminPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Não foi possível excluir.");
+        setError(data.error || "NÃ£o foi possÃ­vel excluir.");
         return;
       }
 
       setMessage(data.message);
       await loadReviews();
     } catch {
-      setError("Erro de conexão.");
+      setError("Erro de conexÃ£o.");
     }
   }
 
@@ -146,7 +147,7 @@ export default function AdminPage() {
   }
 
   useEffect(() => {
-    // A sessão será verificada pelo servidor.
+    // A sessÃ£o serÃ¡ verificada pelo servidor.
     loadReviews();
   }, []);
 
@@ -163,7 +164,7 @@ export default function AdminPage() {
           </div>
 
           <h1 style={styles.heading}>Painel administrativo</h1>
-          <p style={styles.muted}>RV Eletrônica · Acesso restrito</p>
+          <p style={styles.muted}>RV EletrÃ´nica Â· Acesso restrito</p>
 
           <label style={styles.label} htmlFor="password">
             Senha administrativa
@@ -186,7 +187,7 @@ export default function AdminPage() {
             {loading ? "Entrando..." : "Entrar"}
           </button>
 
-          <a href="/" style={styles.backLink}>Voltar ao site</a>
+          <Link href="/" style={styles.backLink}>Voltar ao site</Link>
         </form>
       </main>
     );
@@ -196,8 +197,8 @@ export default function AdminPage() {
     <main style={styles.dashboard}>
       <header style={styles.header}>
         <div>
-          <h1 style={styles.heading}>RV Eletrônica</h1>
-          <p style={styles.muted}>Gerenciamento de avaliações</p>
+          <h1 style={styles.heading}>RV EletrÃ´nica</h1>
+          <p style={styles.muted}>Gerenciamento de avaliaÃ§Ãµes</p>
         </div>
 
         <div style={styles.headerActions}>
@@ -232,10 +233,10 @@ export default function AdminPage() {
         </div>
       </section>
 
-      <h2 style={styles.sectionHeading}>Avaliações recebidas</h2>
+      <h2 style={styles.sectionHeading}>AvaliaÃ§Ãµes recebidas</h2>
 
       {reviews.length === 0 ? (
-        <p style={styles.empty}>Nenhuma avaliação recebida ainda.</p>
+        <p style={styles.empty}>Nenhuma avaliaÃ§Ã£o recebida ainda.</p>
       ) : (
         <section style={styles.reviewList}>
           {reviews.map((review) => (
@@ -493,3 +494,4 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 14,
   },
 };
+
