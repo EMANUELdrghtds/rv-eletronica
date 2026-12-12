@@ -4,8 +4,10 @@ import { getIronSession } from "iron-session";
 import { cookies } from "next/headers";
 import db from "@/lib/db";
 
+export const runtime = "nodejs";
+
 type SessionData = {
-  admin?: boolean;  
+  admin?: boolean;
 };
 
 const sessionOptions = {
@@ -57,7 +59,10 @@ export async function PATCH(request: Request) {
   const id = Number(body.id);
   const status = body.status;
 
-  if (!Number.isInteger(id) || !["approved", "rejected"].includes(status)) {
+  if (
+    !Number.isInteger(id) ||
+    !["approved", "rejected"].includes(status)
+  ) {
     return NextResponse.json(
       { error: "Dados inválidos." },
       { status: 400 }
@@ -77,7 +82,10 @@ export async function PATCH(request: Request) {
     );
   }
 
-  return NextResponse.json({ success: true });
+  return NextResponse.json({
+    success: true,
+    message: "Avaliação atualizada com sucesso.",
+  });
 }
 
 export async function DELETE(request: Request) {
@@ -98,7 +106,20 @@ export async function DELETE(request: Request) {
     );
   }
 
-  db.prepare("DELETE FROM reviews WHERE id = ?").run(id);
+  const result = db.prepare(`
+    DELETE FROM reviews
+    WHERE id = ?
+  `).run(id);
 
-  return NextResponse.json({ success: true });
+  if (result.changes === 0) {
+    return NextResponse.json(
+      { error: "Avaliação não encontrada." },
+      { status: 404 }
+    );
+  }
+
+  return NextResponse.json({
+    success: true,
+    message: "Avaliação excluída com sucesso.",
+  });
 }
